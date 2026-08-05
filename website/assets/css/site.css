@@ -151,11 +151,14 @@ body {
   /* The gradient IS the old site's 50% black overlay. No extra element. */
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url('../img/hero-sfl-2024.jpg');
+    url('../img/hero-race.jpg');
   background-size: cover;
-  /* Crop low: the source photo has the old iGPFun wordmark baked into its top
-     left corner, which otherwise collides with the h1. */
-  background-position: center 88%;
+  /* Framed on the cars, which sit in the lower two thirds of the photo.
+     This image deliberately has no branding baked into it: hero-sfl-2024.jpg
+     does, and that wordmark collided with the page heading at the viewport
+     sizes where the cover crop leaves it in frame. Our own wordmark is already
+     in the masthead on every page. */
+  background-position: center 65%;
   border-bottom: 3px solid var(--red-bar);
 }
 .hero__inner {
@@ -174,11 +177,7 @@ body {
 
 .hero--slim .hero__inner { padding: 3rem 1.25rem 2.5rem; }
 
-/* On a narrow screen the crop is driven by width, so the vertical offset alone
-   stops hiding the wordmark baked into the photo's top left corner. Shifting
-   the focal point right past it keeps the car in frame and the wordmark out. */
 @media (max-width: 700px) {
-  .hero { background-position: 88% 80%; }
   .hero__inner { padding: 3.5rem 1.25rem; }
   .hero__tagline { font-size: 1.25rem; }
 }
@@ -337,6 +336,12 @@ thead th {
   white-space: nowrap;
 }
 tbody tr:hover { background: var(--bg-sunken); }
+
+/* The upcoming round on the calendar. */
+tbody tr.is-next { background: #1d1416; }
+tbody tr.is-next td { border-bottom-color: var(--red-deep); }
+tbody tr.is-next td:first-child { box-shadow: inset 3px 0 0 var(--red-bar); }
+.cal-flag { color: var(--red-accent); white-space: nowrap; }
 
 /* Wide tables must scroll inside themselves, never the page. */
 .table-scroll { overflow-x: auto; margin: 1.5rem 0; }

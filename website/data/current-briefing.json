@@ -1,9 +1,18 @@
 {
-  "current": "suzuka",
+  "current": "montreal",
 
   "_help": "Change 'current' to the slug of this week's track, then commit. That is the only edit needed to swap the briefing shown on the Race Briefing page. Slugs match the file names in website/briefings/ with the .html removed.",
+
+  "_season_2026_s3": [
+    "R01 barcelona-gp", "R02 okayama", "R03 barber-motorsports-park",
+    "R04 silverstone", "R05 fuji", "R06 spa-gp", "R07 oulton-park",
+    "R08 montreal (Circuit Gilles Villeneuve)", "R09 adelaide-street-circuit",
+    "R10 road-america", "R11 mount-panorama-bathurst", "R12 monza"
+  ],
+
   "_slugs": [
-    "algarve-portimao", "barcelona-gp", "barcelona-historic", "brands-hatch",
+    "adelaide-street-circuit", "algarve-portimao", "barber-motorsports-park",
+    "barcelona-gp", "barcelona-historic", "brands-hatch",
     "cota", "detroit", "donington-gp", "donington-national", "fuji",
     "hockenheim", "hungaroring", "imola", "indianapolis", "interlagos",
     "jerez", "laguna-seca", "long-beach", "magny-cours", "miami", "misano",

@@ -17,7 +17,8 @@
    * these, so a typo (or a bad edit to the JSON) can never be interpolated
    * into a URL and walked out of the briefings directory. */
   var TRACKS = [
-    "algarve-portimao", "barcelona-gp", "barcelona-historic", "brands-hatch",
+    "adelaide-street-circuit", "algarve-portimao", "barber-motorsports-park",
+    "barcelona-gp", "barcelona-historic", "brands-hatch",
     "cota", "detroit", "donington-gp", "donington-national", "fuji",
     "hockenheim", "hungaroring", "imola", "indianapolis", "interlagos",
     "jerez", "laguna-seca", "long-beach", "magny-cours", "miami", "misano",

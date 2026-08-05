@@ -15,18 +15,41 @@ This is the one thing that needs doing every week, and it is a one word edit.
 3. Change the value of `"current"` to this week's track:
 
    ```json
-   { "current": "suzuka" }
+   { "current": "montreal" }
    ```
 
 4. Commit. The site redeploys itself in about a minute.
 
 The valid track names are listed in the `_slugs` array inside that same file,
-and they match the file names in `website/briefings/`. All 49 briefings already
-exist, so you never need to create one, only point at it.
+and they match the file names in `website/briefings/`. The round by round order
+for the current season is in `_season_2026_s3` in the same file. 51 briefings
+exist, so normally you only point at one rather than writing a new one.
 
 If you type a track name that does not exist, the site does not break: the Race
 Briefing page keeps showing the schedule and the rules, and adds a note pointing
 people at Discord. The mistake is visible but harmless.
+
+---
+
+## At the start of a new season
+
+Four things, once per season:
+
+1. **Rewrite the table in [`website/calendar.html`](website/calendar.html).** Each
+   row needs `data-race="YYYY-MM-DD"` set to the **Sunday** of that iRacing week.
+   iRacing weeks start on a Tuesday, so the race Sunday is five days after the
+   week start date shown on the official schedule.
+2. **Update the season name** in the calendar hero and the `<!-- meta: -->` line.
+3. **Update `_season_2026_s3`** in `current-briefing.json` to the new round order,
+   and rename the key.
+4. **Check every track on the calendar has a briefing.** If one does not, copy an
+   existing file in `website/briefings/`, edit it, and add the new slug to **both**
+   the `_slugs` list in `current-briefing.json` **and** the `TRACKS` array in
+   `website/assets/js/briefing.js`. Those two lists and the files on disk must
+   always agree.
+
+The "Next race" marker on the calendar moves along on its own as dates pass, so
+it does not need touching mid season.
 
 ---
 
@@ -131,6 +154,12 @@ which publishes the contents of `website/` as the site root on every push to
 - **Track maps came from the WordPress export** and are already copied into
   `website/assets/img/maps/`. Adding a new one means dropping a PNG in there
   named after the track slug.
+- **The hero photo is deliberately unbranded.** `hero-race.jpg` is used because
+  it has no wordmark burnt into it. `hero-sfl-2024.jpg` is the current car and
+  looks better, but it carries the old iGPFun wordmark and a "20 years" badge in
+  its top left corner, which collides with the page heading at the screen sizes
+  where the crop leaves that corner in frame. If you can crop that corner off it,
+  swap the filename in `website/assets/css/site.css` and use it instead.
 
 ---
 
