@@ -1,0 +1,18 @@
+{
+  "current": "suzuka",
+
+  "_help": "Change 'current' to the slug of this week's track, then commit. That is the only edit needed to swap the briefing shown on the Race Briefing page. Slugs match the file names in website/briefings/ with the .html removed.",
+  "_slugs": [
+    "algarve-portimao", "barcelona-gp", "barcelona-historic", "brands-hatch",
+    "cota", "detroit", "donington-gp", "donington-national", "fuji",
+    "hockenheim", "hungaroring", "imola", "indianapolis", "interlagos",
+    "jerez", "laguna-seca", "long-beach", "magny-cours", "miami", "misano",
+    "montreal", "monza", "mosport", "motegi", "mount-panorama-bathurst",
+    "mugello", "nurburgring-gp", "okayama", "oulton-park", "phillip-island",
+    "red-bull-ring", "road-america", "road-atlanta", "rudskogen", "sebring",
+    "silverstone", "silverstone-historic", "snetterton-300", "sonoma-cup",
+    "sonoma-indy", "spa-gp", "spa-classic", "suzuka", "vimala-daytona-road",
+    "virginia-international-raceway", "watkins-glen-boot-chicane",
+    "watkins-glen-classic-boot", "zandvoort", "zolder"
+  ]
+}

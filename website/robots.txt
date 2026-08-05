@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Per track race briefings are member facing and rotate weekly. Only one is
+# ever linked from the site at a time, so keep stale ones out of search results.
+Disallow: /briefings/
