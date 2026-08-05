@@ -5,7 +5,7 @@
       "name": "igpfun-site",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "/Users/mollypatel/Desktop/Development/iGPFun/Wordpress/tools/serve.py",
+        "/Users/mollypatel/Desktop/Development/iGPFun/igpfun-website/tools/serve.py",
         "8000"
       ],
       "port": 8000

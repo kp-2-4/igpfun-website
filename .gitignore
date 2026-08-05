@@ -1,27 +1,25 @@
-# --- Original WordPress site: reference material, not part of the new site ---
-
-# The .wpress backup archive (464 MB, far over GitHub's 100 MB per-file limit;
-# a push containing this file is rejected outright).
+# This repo holds only the new static site.
+#
+# The old WordPress export (database.sql, uploads/, themes/, plugins/, and the
+# 464 MB .wpress archive) now lives OUTSIDE this repo, in the sibling Wordpress/
+# folder. It is reference material for migrating content and is never committed.
+# The archive alone is far over GitHub's 100 MB per file limit, so a push
+# containing it would be rejected outright.
+#
+# The patterns below are guard rails in case any of that is ever copied in here
+# by mistake. Each is anchored with a leading slash so it matches only at the
+# repo root: an unanchored "uploads/" would also silently ignore
+# website/assets/uploads/ and anything else matching inside the site itself.
 /original/
 *.wpress
-
-# The extracted WordPress tree (~443 MB). Kept on disk as the source of truth to
-# migrate content from, but not committed. Delete a line below to track a folder
-# if you decide you want it in the repo.
-#
-# Every pattern below is ANCHORED with a leading slash so it matches only at the
-# repo root. Without the anchor, "uploads/" would also silently ignore
-# website/assets/uploads/ and any other matching folder inside the new site.
-/advanced-cache.php
-/cache/
 /database.sql
-/index.php
-/languages/
-/package.json
-/plugins/
-/themes/
 /uploads/
+/themes/
+/plugins/
+/cache/
+/languages/
 /w3tc-config/
+/advanced-cache.php
 
 # --- Local tooling ---
 .claude/settings.local.json

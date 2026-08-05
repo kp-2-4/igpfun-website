@@ -111,16 +111,23 @@ which publishes the contents of `website/` as the site root on every push to
 
 ## Things to be careful about
 
-- **Never create a folder called `uploads`, `themes`, `plugins`, `cache` or
-  `languages` inside `website/`.** `.gitignore` excludes those names at the
-  repository root to keep the old WordPress export out of the repo. The rules
-  are anchored so they only match the root, but the names are still worth
-  avoiding to prevent confusion.
-- **The old WordPress export is not in the repo.** `database.sql`, `uploads/`,
-  `themes/`, `plugins/` and the 464 MB `.wpress` archive in `original/` all sit
-  on disk as reference material and are deliberately ignored. The archive alone
-  exceeds the 100 MB per file limit GitHub enforces, so a commit containing it
-  would be rejected.
+- **The old WordPress export is not in this repo.** It lives in the sibling
+  `Wordpress/` folder alongside this one:
+
+  ```
+  iGPFun/
+    igpfun-website/     <- this repo, the new site
+    Wordpress/          <- the old export, reference only, never committed
+      database.sql, uploads/, themes/, plugins/, original/*.wpress
+  ```
+
+  Keep it. It is the source for anything else you ever want to migrate. Do not
+  add it to this repo: the `.wpress` archive alone is 464 MB, well over the
+  100 MB per file limit GitHub enforces, so the push would be rejected.
+- **Do not create folders named `uploads`, `themes`, `plugins`, `cache` or
+  `languages` at the root of this repo.** `.gitignore` blocks those names as a
+  guard rail. They are anchored to the root, so `website/assets/img/` and
+  friends are unaffected, but the names are still worth avoiding.
 - **Track maps came from the WordPress export** and are already copied into
   `website/assets/img/maps/`. Adding a new one means dropping a PNG in there
   named after the track slug.
@@ -130,7 +137,7 @@ which publishes the contents of `website/` as the site root on every push to
 ## Content that was not carried over
 
 The old site had around 143 pages. This one covers the eight the league actually
-needs. Still sitting in the WordPress export if you ever want them: the racing
-school and setup guides, liveries and race numbers, broadcasts and donations,
-the gallery, Formula Giving, the SFL Team Cup, and the per track "track info"
-pages that were separate from the briefings.
+needs. Still sitting in the WordPress export (`../Wordpress/database.sql`) if you
+ever want them: the racing school and setup guides, liveries and race numbers,
+broadcasts and donations, the gallery, Formula Giving, the SFL Team Cup, and the
+per track "track info" pages that were separate from the briefings.
